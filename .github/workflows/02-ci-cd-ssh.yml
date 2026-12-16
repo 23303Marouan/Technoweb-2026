@@ -3,8 +3,8 @@ name: 'Phase 2 — CI/CD Build & SSH Deploy'
 # Activé en phase 2 : le bloc « secrets et activation » décommente les 2 lignes push/branches
 on:
   workflow_dispatch:
-  # push:
-  #   branches: [main]
+  push:
+    branches: [main]
 
 env:
   REGISTRY: ghcr.io

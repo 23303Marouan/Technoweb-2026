@@ -1,0 +1,16 @@
+# Sur la VM : docker compose -f docker-compose.prod.yml -f docker-compose.watchtower.yml up -d
+services:
+  watchtower:
+    image: containrrr/watchtower:latest
+    restart: unless-stopped
+    environment:
+      # Watchtower 1.7.1 parle l'API Docker 1.25 par défaut, refusée par Docker récent
+      DOCKER_API_VERSION: ${DOCKER_API_VERSION:-1.44}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ${HOME}/.docker/config.json:/config.json:ro
+    command:
+      - '--label-enable'
+      - '--cleanup'
+      - '--interval'
+      - '60'

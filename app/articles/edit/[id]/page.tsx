@@ -1,4 +1,5 @@
 import { Suspense } from 'react'
+import { notFound } from 'next/navigation'
 import { editPost, getPost } from '@/lib/blog'
 
 type EditPageProps = {
@@ -7,7 +8,9 @@ type EditPageProps = {
 
 async function Formulaire(props: EditPageProps) {
   const id = Number((await props.params).id)
+  if (!Number.isInteger(id)) notFound()
   const post = await getPost(id)
+  if (!post) notFound()
   return (
     <form action={editPost.bind(null, post.id)}>
       <div className="flex flex-col gap-5 ml-15 mt-20">

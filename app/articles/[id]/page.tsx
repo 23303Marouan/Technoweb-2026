@@ -10,7 +10,7 @@ async function Post(props: BlogPostPageProps) {
   const post = await getPost(id)
   return (
     <ul className="grid grid-cols-4 gap-4 items-center bg-amber-300">
-      <li>numero d'article: {post.id}</li>
+      <li>numéro d’article: {post.id}</li>
       <li>article: {post.titre}</li>
       <li>description: {post.contenu}</li>
       <li>prix: {post.nombre}$</li>

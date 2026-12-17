@@ -1,8 +1,9 @@
 @import 'tailwindcss';
+@plugin "daisyui";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #020617;
+  --foreground: #f1f5f9;
 }
 
 @theme inline {
@@ -23,4 +24,32 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Coins « squircle » comme sur iPhone (Chrome/Edge récents ; ailleurs : arrondi normal) */
+.squircle {
+  corner-shape: squircle;
+}
+
+/* Neige (components/Snow.tsx) */
+.flocon {
+  position: absolute;
+  top: -10px;
+  border-radius: 9999px;
+  background: white;
+  animation-name: neige;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes neige {
+  to {
+    transform: translate3d(30px, 105vh, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flocon {
+    display: none;
+  }
 }

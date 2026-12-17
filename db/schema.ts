@@ -6,16 +6,15 @@ import {
   text,
   timestamp,
   varchar,
+  uuid,
 } from 'drizzle-orm/pg-core'
 
 // Exemple : une ligne par information du sujet (adapte les noms et les types)
 export const articles = pgTable('articles', {
   id: serial().primaryKey(), // entier auto-incrémenté, clé primaire
   titre: varchar({ length: 255 }).notNull(), // texte court, obligatoire
-  auteur: varchar({ length: 255 }).notNull(), // texte court, obligatoire
   contenu: text().notNull(), // texte long (plusieurs lignes), obligatoire
-  nombrePages: integer(), // nombre entier, facultatif (pas de .notNull())
-  publie: boolean().notNull().default(false), // oui / non, « non » par défaut
+  nombre: integer().notNull(), // nombre entier, facultatif (pas de .notNull())
   dateAjout: timestamp().notNull().defaultNow(), // date et heure, remplies automatiquement
 })
 
@@ -108,3 +107,9 @@ export const articles = pgTable('articles', {
 // Ensuite, pour mettre en ligne :
 //     git add -A && git commit -m "modif table" && git push
 //   La VM se met à jour toute seule.
+
+export const users = pgTable('users', {
+  id: uuid().defaultRandom().primaryKey(),
+  login: text().notNull().unique(),
+  password: text().notNull(),
+})

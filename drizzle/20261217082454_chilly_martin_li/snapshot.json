@@ -1,0 +1,57 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "a267f959-cacb-4839-ac0c-4f256347118e",
+  "prevIds": [
+    "a77c70e0-bd38-4560-80b1-950ba8b2e8d8"
+  ],
+  "footprints": [
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "articles",
+        "auteur"
+      ],
+      "writes": [
+        "s|col|public.articles.auteur",
+        "n|col|public.articles.auteur",
+        "e|col|public.articles.auteur"
+      ],
+      "reads": [
+        "n|tbl|public.articles",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "articles",
+        "publie"
+      ],
+      "writes": [
+        "s|col|public.articles.publie",
+        "n|col|public.articles.publie",
+        "e|col|public.articles.publie"
+      ],
+      "reads": [
+        "n|tbl|public.articles",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"articles\",\"auteur\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"articles\",\"publie\"]"
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "71a8057c-1af2-4a3a-baf9-42a9d46404c6",
+  "prevIds": [
+    "7b735138-a02b-4d84-a079-4ccbf977906f"
+  ],
+  "footprints": [
+    {
+      "statementType": "rename_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "articles",
+        "auteur"
+      ],
+      "writes": [
+        "s|col|public.articles.auteur",
+        "n|col|public.articles.auteur",
+        "s|col|public.articles.prix",
+        "n|col|public.articles.prix"
+      ],
+      "reads": [
+        "n|tbl|public.articles",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "articles",
+        "nombrePages"
+      ],
+      "writes": [
+        "s|col|public.articles.nombrePages",
+        "n|col|public.articles.nombrePages",
+        "e|col|public.articles.nombrePages"
+      ],
+      "reads": [
+        "n|tbl|public.articles",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "articles",
+        "publie"
+      ],
+      "writes": [
+        "s|col|public.articles.publie",
+        "n|col|public.articles.publie",
+        "e|col|public.articles.publie"
+      ],
+      "reads": [
+        "n|tbl|public.articles",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "articles",
+        "dateAjout"
+      ],
+      "writes": [
+        "s|col|public.articles.dateAjout",
+        "n|col|public.articles.dateAjout",
+        "e|col|public.articles.dateAjout"
+      ],
+      "reads": [
+        "n|tbl|public.articles",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "articles",
+        "prix"
+      ],
+      "writes": [
+        "s|colprop|public.articles.prix.type",
+        "s|colprop|public.articles.prix.default"
+      ],
+      "reads": [
+        "n|tbl|public.articles",
+        "n|sch|public",
+        "n|col|public.articles.prix"
+      ],
+      "sqlHash": "27196dcb39f7adc3"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "rename",
+      "key": "columns\u0000[\"public\",\"articles\",\"auteur\"]",
+      "set": {
+        "name": "prix"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"articles\",\"nombrePages\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"articles\",\"publie\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"articles\",\"dateAjout\"]"
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"articles\",\"prix\"]",
+      "set": {
+        "type": "integer"
+      }
+    }
+  ]
+}
